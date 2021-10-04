@@ -38,3 +38,21 @@
 * We saw that `async await` are keywords that replace using `ContinueWith`. In fact, the compiler compiles each `await` into a `ContinueWith`
 * We understood that the `await` keyword causes the compiler to split the method into parts, where the first part **actually ends** in the line where the `await` is. The first part runs synchronously and the second part becomes the continuation of the task.
 
+### Async Await
+* We have explored how async await works
+* We noticed that in the **TPL Paradigm**, each method is considered **0 time** method.
+* When we declare a method as `async`, we define a **0 time** method that has a second part that runs **"Later"**
+* We saw that `ContinueWith` actually returns a Task which represents the chaining of the original task and the continuation delegate
+* We saw that `async` methods also return such a `Task`
+
+### Task creators
+We saw that we many ways to create a task
+|   |        |       |
+| - | ------ | ----- |
+| 1 | `Task.FromResult<T>` | Creates a completed `Task<T>` with the provided result |
+| 2 | `Task.FromException<T>` | Creates a faulted `Task<T>` with the provided exception |
+| 3 | `Task.Delay` | Creates a `Task` in progress, that will automatically complete after the provided time has passed |
+| 4 | `Task.Factory.StartNew<T>` | sends code to run in the thread pull and returns a task to monitor the status of execution and result |
+| 5 | `task.ContinueWith<T>` | Chains a delegate to the source task and returns a new Task representing the combined result |
+| 6 | `Task.WhenAll` | Takes a colleciton of tasks and returns a single tasks the completes when **all** tasks are completed and has the results of all of them as an array of results |
+| 7 | `Task.WhenAny` | Takes a colleciton of tasks and returns a single tasks the completes when **any** tasks are completed and has the first task that completed as result |
