@@ -47,3 +47,14 @@
     - Implements an `Invoke` method returning a `Task`
     - The `Invoke` method should take an `HttpContext` parameter to access the request and affect the response
 
+### Dependency Injection
+* We have seen how to register types in the container using `AddSinglton`
+* We saw how to define relations between an interface and the implementing class
+* We saw how to consume dependencies in middleware constructor
+* We saw how to consume dependencies in middleware `Invoke` methods as well 
+    * We understood that the constructor is called only once in appliction startup while the invoke is called once per request
+* We defined that `AddTransient` adds a dependency that is constructed once per resolution, so the instance is not shared
+* We defined that `AddScoped` adds a dependenct that is constructed once per request, and is shared by all consumers of the same request
+* We saw that we can not ask for scoped dependency in middleware constructor because it is not executed during the scope of a request
+* We used dependency injection to share request specific data between various handlers of the same request
+
