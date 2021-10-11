@@ -17,3 +17,12 @@ In this exercise we will practice the `Asp.Net core` Middleware infrastructure
 * The middleware should print a multiplication table using the html tags `table`, `thead`, `tr`, `th`, and `td`.
 * Add an extension method that enters the middleware to the pipeline\
 
+### Step 4 - User Service
+* Define a `UserService` class, that can hold a single propery: User of type string (get, set)
+* Define a `UserMiddleware` that:
+    - Looks at the header, to find a the key: `user`
+    - Reads the value of the user key from the header into the UserService
+    - If the key `user` does not exist, stops the pipeline and returns status code 401
+    - If the key `user` does exist, calls the next middleware
+* Modify the `multable` middleware so that it also displays the name of the user
+* Hint: How should you register the `UserService` in the DependencyInjection method? Singleton, Scoped or Transient?
