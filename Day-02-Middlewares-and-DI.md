@@ -1,3 +1,10 @@
+## Day 02 - Asp.net Middlewares and Dependency Injection
+### Projects:
+|     |     |
+| --- | --- |
+| [Fun With Asp.net core](https://github.com/kobi2294/Course-2110-AspNetCore/tree/main/Day%2002/FunWithAspNetCore) | Introduction to Asp.net core Pipeline and Middlewares | 
+
+
 ### Introduction to HTTP, Restful services and Single page apps
 * We talked about the `HTTP` protocol that is based on single request and single response. 
 * We saw the structure of a `HTTP Request` and `Http Response` and understood the parts:
