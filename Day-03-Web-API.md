@@ -36,13 +36,15 @@
 * We saw how to extract an interface and register the concrete class as implementor of the service
 
 
-* Hosted Services
-    - The IHostedService interface - implementing init and finit methods
+* Async and Hosted Services
+    - We saw how to define a service as `IHostedService` interface - implementing init and finit methods
     - Registering Hosted service so it is included in the initialization process
+    - We saw how to convert all the methods to async methods that return a task
+    - We saw how to lock a critical section of code using `SemaphoreSlim`
 
 * Json Serialization
-    - Reading from JSON file into entities
-    - configuring the json serializer of Web API
+    - We saw how to read from JSON file into entities
+    - We saw how to configure the json serializer to use CamelCase
 
 
 
