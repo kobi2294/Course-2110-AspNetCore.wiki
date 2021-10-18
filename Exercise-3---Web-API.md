@@ -36,3 +36,14 @@ In this exercise we will practice the `Asp.Net Web API` infrastructure by creati
     - Add new joke
     - Modify existing joke
     - Delete joke
+
+### Step 5 - Asynchronous
+    - Convert the service into asynchronous service so that it returns Tasks
+    - Make sure to lock the service when you perform operations that may cause race conditions
+
+### Step 6 - File based repository
+    - Add a json data file to the project with lots and lots of jokes.
+    - You may use [this file](https://github.com/kobi2294/Course-2105-Public/blob/main/Resources/Ex9/jokes.json) as resource
+    - Add another implementation of the repository interface, that reads and and writes the data to and from the file
+
+
