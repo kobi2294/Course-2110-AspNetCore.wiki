@@ -32,9 +32,14 @@
     - Consuming Dependencies in the controller ctor
     - Consuming Dependencies in the controller method
 
+* Hosted Services
+    - The IHostedService interface - implementing init and finit methods
+    - Registering Hosted service so it is included in the initialization process
+
 * Json Serialization
     - Reading from JSON file into entities
     - configuring the json serializer of Web API
+
 
 
 
