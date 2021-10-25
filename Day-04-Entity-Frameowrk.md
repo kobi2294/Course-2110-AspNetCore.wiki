@@ -32,4 +32,34 @@
 * We saw how to read the configuration file
     * How to define a section in the configuration file specific to the environment, in our case `appsettings.Development.json`
     * How to read the section into an entity using `GetSection` and `Bind` (see [here](https://github.com/kobi2294/Course-2110-AspNetCore/blob/f623be218899c16cc4dcbb8a89f4d69a68d0c842/Day%2004/MoviesApp/MoviesApp/Startup.cs#L36))
+* We saw how to check which environment is running and respond to it in `Startup` and in other services by injecting the `IWebHostEnvironment`
+* We saw how to specify the db provider in each environment using `UseSqlServer`, `UseSqlite` and others ([here](https://github.com/kobi2294/Course-2110-AspNetCore/blob/f623be218899c16cc4dcbb8a89f4d69a68d0c842/Day%2004/MoviesApp/MoviesApp/Startup.cs#L47))
+* We saw how to consume the `DbContext` which is a scoped service, in a singleton, using late resolution with `IServiceProvider`
+    * Since the `DbContext` can only be consumed in "Scope", we create a scope of our own using `IServiceProvider.CreateScope` [here](https://github.com/kobi2294/Course-2110-AspNetCore/blob/f623be218899c16cc4dcbb8a89f4d69a68d0c842/Day%2004/MoviesApp/MoviesApp/Services/InitService.cs#L29)
+    * We then read the service we need using `GetRequiredService<T>`
+
+### Entity Framework Model Builder and Migrations
+* We understood the concept of migrations as a step in the evolution of the schema
+* We understood that `Code First` means that the entire schema of the database should be represented in code, including indices, constraints, and other db objects
+* We saw how to start working with migrations
+    - Install the Entity framework tool by running `dotnet tool install --global dotnet-ef` in the command line
+    - Add the package `Microsoft.EntityFrameworkCore.Design` to your project using **nuget package manager**
+    - Open powershell on the project (right click on the project, and choose 'Open Terminal`)
+    - Create the first migration by running `dotnet ef migrations add InitialCreation`
+* We saw that when a migration is created, the tool also creates a snapshot so that it can compare the next model to what it was when the latest migration was created
+* We saw that we can now change the model, and then create new migrations using the `dotnet ef migrations add [name]` command
+* We saw that we can autmatically upgrade our database to the latest migration by running the command `dbContext.Database.MigrateAsync` [here](https://github.com/kobi2294/Course-2110-AspNetCore/blob/f623be218899c16cc4dcbb8a89f4d69a68d0c842/Day%2004/MoviesApp/MoviesApp/Services/InitService.cs#L32)
+
+### Modifying model aspects using the model builder
+* We saw that we can override the `OnModelCreating` method as in [here](https://github.com/kobi2294/Course-2110-AspNetCore/blob/f623be218899c16cc4dcbb8a89f4d69a68d0c842/Day%2004/MoviesApp/MoviesApp/Db/MoviesDbContext.cs#L23)
+    * We can specify Keys
+    * We can create a constraint that a column is unique
+    * We can create indices
+    * We can seed meta data
+
+* Other model modifications we can do:
+    * Define foreign keys and one-to-many or many-to-many relations
+    * Use stored procedures and map to entities for reading or for updating [read more here](https://www.codemag.com/Article/2101031/Calling-Stored-Procedures-with-the-Entity-Framework-in-.NET-5)
+
+
     
