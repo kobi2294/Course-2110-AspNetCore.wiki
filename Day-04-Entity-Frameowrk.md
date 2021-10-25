@@ -27,4 +27,9 @@
 * We saw how to log the qureies EF generates to the console using the `LogTo` configuration method
 * We saw how to query sets using `LINQ to EF` which is basically `LINQ` implemented over `IQueryable<T>`
 
-
+### Entity Framework in Asp.net core
+* We saw how to add the `DbContext` to the Dependency Injection container using `AddDbContext`
+* We saw how to read the configuration file
+    * How to define a section in the configuration file specific to the environment, in our case `appsettings.Development.json`
+    * How to read the section into an entity using `GetSection` and `Bind` (see [here](https://github.com/kobi2294/Course-2110-AspNetCore/blob/f623be218899c16cc4dcbb8a89f4d69a68d0c842/Day%2004/MoviesApp/MoviesApp/Startup.cs#L36))
+    
