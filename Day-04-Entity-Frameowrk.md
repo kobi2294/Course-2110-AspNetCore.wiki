@@ -2,10 +2,10 @@
 ### Projects:
 |     |     |
 | --- | --- |
-| [Fun with Enumerables]() | Introduction to Deferred anumerables and Expression Trees | 
-| [Fin With Expressions]() | Introduction to Expression trees |
-| [Fun with EF]() | Introduction to Entity Framework Core |
-| [EF in AspNet Core]() | Introduction to Entity Framework in Asp.Net Core |
+| [Fun with Enumerables](https://github.com/kobi2294/Course-2110-AspNetCore/tree/main/Day%2004/FunWithEnumerables) | Introduction to Deferred anumerables and Expression Trees | 
+| [Fin With Expressions](https://github.com/kobi2294/Course-2110-AspNetCore/tree/main/Day%2004/FunWithExpressions) | Introduction to Expression trees |
+| [Fun with EF](https://github.com/kobi2294/Course-2110-AspNetCore/tree/main/Day%2004/FunWithEntityFramework) | Introduction to Entity Framework Core |
+| [Movies App](https://github.com/kobi2294/Course-2110-AspNetCore/tree/main/Day%2004/MoviesApp) | Introduction to Entity Framework in Asp.Net Core |
 
 ### Deferred Enumerables
 * We talked about the `IEnumeable` and `IEnumerator` interfaces
@@ -22,7 +22,9 @@
 ### Introduction to Entity Framework
 * We saw how to create a `Model` using entities
 * We saw how to define a data context
-* We saw how to ask `EF` to generate database from a data model using the command line
-* We saw how to ask `EF` to generate database in code
-* We saw how to log the qureies EF generates to the console
+* We saw how to configure the connection string
+* We saw how to ask `EF` to generate database in code using `EnsureCreatedAsync`
+* We saw how to log the qureies EF generates to the console using the `LogTo` configuration method
+* We saw how to query sets using `LINQ to EF` which is basically `LINQ` implemented over `IQueryable<T>`
+
 
